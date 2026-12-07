@@ -1,16 +1,18 @@
 package lexer
 
-type TokenType string
+import "fmt"
+
+type TokenType int
 
 const (
-	ERROR  TokenType = "ERROR"
-	IDENT  TokenType = "IDENT"
-	NUMBER TokenType = "NUMBER"
-	STRING TokenType = "STRING"
-	ASSIGN TokenType = "ASSIGN"
-	EQ     TokenType = "EQ"
-	BE     TokenType = "BE"
-	EOF    TokenType = "EOF"
+	ERROR TokenType = iota
+	IDENT
+	NUMBER
+	STRING
+	ASSIGN
+	EQ
+	BE
+	EOF
 )
 
 // Token represents a token returned from the scanner
@@ -21,4 +23,31 @@ type Token struct {
 
 var Keywords = map[string]TokenType{
 	"be": BE,
+}
+
+func (token Token) Translate() string {
+	return fmt.Sprintf("%s", TokenTypeString(token.Type))
+}
+
+func TokenTypeString(t TokenType) string {
+	switch t {
+	case ERROR:
+		return "ERROR"
+	case IDENT:
+		return "IDENT"
+	case NUMBER:
+		return "NUMBER"
+	case STRING:
+		return "STRING"
+	case ASSIGN:
+		return "ASSIGN"
+	case EQ:
+		return "=="
+	case BE:
+		return "BE"
+	case EOF:
+		return "EOF"
+	default:
+		return ""
+	}
 }

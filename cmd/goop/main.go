@@ -11,6 +11,6 @@ func main() {
 	_, tokens := lexer.Lex("demo", input)
 
 	for tok := range tokens {
-		fmt.Printf("%-8s %q\n", tok.Type, tok.Literal)
+		fmt.Printf("%-8s %q\n", tok.Translate(), tok.Literal)
 	}
 }
