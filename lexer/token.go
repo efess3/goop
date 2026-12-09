@@ -10,6 +10,13 @@ const (
 	NUMBER
 	STRING
 	ASSIGN
+	PLUS
+	MINUS
+	AST
+	FSLASH
+	SEMI
+	LPAREN
+	RPAREN
 	EQ
 	BE
 	EOF
@@ -41,6 +48,20 @@ func TokenTypeString(t TokenType) string {
 		return "STRING"
 	case ASSIGN:
 		return "ASSIGN"
+	case PLUS:
+		return "+"
+	case MINUS:
+		return "-"
+	case AST:
+		return "*"
+	case FSLASH:
+		return "/"
+	case SEMI:
+		return ";"
+	case LPAREN:
+		return "("
+	case RPAREN:
+		return ")"
 	case EQ:
 		return "=="
 	case BE:
