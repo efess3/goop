@@ -85,6 +85,10 @@ func isAlphaNumeric(r rune) bool {
 	return isAlpha(r) || unicode.IsDigit(r)
 }
 
+func isOperator(r rune) bool {
+	return r == '+' || r == '-' || r == '/' || r == '*' || r == '(' || r == ')'
+}
+
 func (l *lexer) errorf(format string, args ...any) stateFn {
 	l.tokens <- Token{
 		Type:    ERROR,
@@ -170,6 +174,24 @@ func lexIdentifier(l *lexer) stateFn {
 	return lexStart
 }
 
+func lexOperator(l *lexer) stateFn {
+	switch r := l.next(); {
+	case r == '+':
+		l.emit(PLUS)
+	case r == '-':
+		l.emit(MINUS)
+	case r == '/':
+		l.emit(FSLASH)
+	case r == '*':
+		l.emit(AST)
+	case r == '(':
+		l.emit(LPAREN)
+	case r == ')':
+		l.emit(RPAREN)
+	}
+	return lexStart
+}
+
 func lexStart(l *lexer) stateFn {
 	for {
 		switch r := l.next(); {
@@ -189,6 +211,9 @@ func lexStart(l *lexer) stateFn {
 			} else {
 				l.emit(ASSIGN)
 			}
+		case isOperator(r):
+			l.backup()
+			return lexOperator
 
 		case '0' <= r && r <= '9':
 			l.backup()
