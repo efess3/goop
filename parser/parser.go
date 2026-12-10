@@ -76,6 +76,7 @@ func (p *Parser) parseExpression(min_prec int) (Expression, error) {
 
 		LEFT = &BinaryExpression{LEFT, op, RIGHT}
 
+		fmt.Println()
 	}
 	return LEFT, nil
 }
@@ -94,12 +95,25 @@ func (p *Parser) parsePrimary() (Expression, error) {
 		v := &Identifier{p.current().Literal}
 		p.advance()
 		return v, nil
+	case lexer.LPAREN:
+		p.advance()
+		expr, err := p.parseExpression(LOWEST)
+
+		if err != nil {
+			return nil, err
+		}
+
+		if !p.expect(lexer.RPAREN) {
+			return nil, fmt.Errorf("expected ')', got %s", p.current().Translate())
+		}
+		p.advance()
+		return expr, nil
 	default:
 		return nil, fmt.Errorf("Expected value, got %s", p.current().Translate())
 	}
 }
 
-func (p *Parser) ParseBeStatement() (*BeStatement, error) {
+func (p *Parser) parseBeStatement() (*BeStatement, error) {
 	p.advance() // advance from be -> IDENT
 
 	if !p.expect(lexer.IDENT) {
